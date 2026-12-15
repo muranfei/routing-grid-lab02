@@ -1,0 +1,53 @@
+;FFMETADATA1
+title=Lab 02 v3 · Routing Grid Graph | 布线网格图
+comment=Adapted from contributors to learn_routing / the learning monorepo, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . New teaching script, graphics, music and bilingual subtitles. Source https://github.com/SJTU-YONGFU-RESEARCH-GRP/eda-learning/tree/main/courses/learn_routing/module01-01-routing-grid
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=20150
+title=Layers and vias
+[CHAPTER]
+TIMEBASE=1/1000
+START=20150
+END=35840
+title=Grid coordinates
+[CHAPTER]
+TIMEBASE=1/1000
+START=35840
+END=56790
+title=From M1 to M2
+[CHAPTER]
+TIMEBASE=1/1000
+START=56790
+END=95110
+title=Count the track edges
+[CHAPTER]
+TIMEBASE=1/1000
+START=95110
+END=104120
+title=Canonical track keys
+[CHAPTER]
+TIMEBASE=1/1000
+START=104120
+END=123050
+title=Blockages and neighbors
+[CHAPTER]
+TIMEBASE=1/1000
+START=123050
+END=140780
+title=Capacity and overflow
+[CHAPTER]
+TIMEBASE=1/1000
+START=140780
+END=150250
+title=Node Workshop
+[CHAPTER]
+TIMEBASE=1/1000
+START=150250
+END=158150
+title=Python Lab
+[CHAPTER]
+TIMEBASE=1/1000
+START=158150
+END=175100
+title=Quick check

@@ -1,0 +1,326 @@
+{
+  "duration": 175.1,
+  "cues": [
+    {
+      "i": 0,
+      "t": 1.25,
+      "e": 5.2001,
+      "next": 5.7501,
+      "en": "This tiny bend in a wire hides a change of layers.",
+      "zh": "这条线拐了个弯，背后却藏着一次换层。"
+    },
+    {
+      "i": 1,
+      "t": 5.7501,
+      "e": 7.9149,
+      "next": 8.7149,
+      "en": "Watch what happens when we tilt the grid.",
+      "zh": "把网格倾斜过来，看看会发生什么。"
+    },
+    {
+      "i": 2,
+      "t": 8.7149,
+      "e": 12.0964,
+      "next": 12.5264,
+      "en": "The blue wire and the green wire sit on different layers.",
+      "zh": "蓝线和绿线位于不同的金属层。"
+    },
+    {
+      "i": 3,
+      "t": 12.5264,
+      "e": 15.3747,
+      "next": 16.2447,
+      "en": "A tiny connection called a via joins them.",
+      "zh": "连接它们的小结构叫作过孔。"
+    },
+    {
+      "i": 4,
+      "t": 16.2447,
+      "e": 19.4308,
+      "next": 20.1508,
+      "en": "In lab two, we'll build the graph behind this route.",
+      "zh": "在第二个实验中，我们来构建这条路径背后的布线图。"
+    },
+    {
+      "i": 5,
+      "t": 20.1508,
+      "e": 23.5963,
+      "next": 24.0263,
+      "en": "Start with twelve columns and eight rows of grid points.",
+      "zh": "先画出十二列、八行格点。"
+    },
+    {
+      "i": 6,
+      "t": 24.0263,
+      "e": 27.5415,
+      "next": 27.9715,
+      "en": "Each point has an x coordinate and a y coordinate.",
+      "zh": "每个格点都有横坐标 x 和纵坐标 y。"
+    },
+    {
+      "i": 7,
+      "t": 27.9715,
+      "e": 31.6363,
+      "next": 32.2163,
+      "en": "Start at one, one. Move three steps to the right.",
+      "zh": "从 (1, 1) 出发，向右走三步。"
+    },
+    {
+      "i": 8,
+      "t": 32.2163,
+      "e": 35.4107,
+      "next": 35.8407,
+      "en": "In our model, horizontal tracks belong to M1.",
+      "zh": "在这个模型里，水平轨道属于 M1 层。"
+    },
+    {
+      "i": 9,
+      "t": 35.8407,
+      "e": 39.4681,
+      "next": 40.4681,
+      "en": "Now stop at four, one. How do we turn upward?",
+      "zh": "停在 (4, 1)。怎样才能转向上方？"
+    },
+    {
+      "i": 10,
+      "t": 40.4681,
+      "e": 44.2504,
+      "next": 44.8004,
+      "en": "Keep both coordinates fixed, and follow the via up to M2.",
+      "zh": "保持平面坐标不变，沿过孔升到 M2 层。"
+    },
+    {
+      "i": 11,
+      "t": 44.8004,
+      "e": 48.2836,
+      "next": 48.7136,
+      "en": "On M2, follow the vertical track for four steps.",
+      "zh": "在 M2 层，沿垂直轨道走四步。"
+    },
+    {
+      "i": 12,
+      "t": 48.7136,
+      "e": 52.6005,
+      "next": 53.2805,
+      "en": "We arrive at four, five. Let's look from above again.",
+      "zh": "到达 (4, 5)。我们再从上方看。"
+    },
+    {
+      "i": 13,
+      "t": 53.2805,
+      "e": 55.8882,
+      "next": 56.7882,
+      "en": "That's seven track edges and one via.",
+      "zh": "这条路径经过七条轨道边和一个过孔。"
+    },
+    {
+      "i": 14,
+      "t": 56.7882,
+      "e": 61.0264,
+      "next": 61.4564,
+      "en": "Now count the edges in the entire grid, before adding obstacles.",
+      "zh": "现在先不加障碍，算一算整张网格的边数。"
+    },
+    {
+      "i": 15,
+      "t": 61.4564,
+      "e": 65.0677,
+      "next": 65.6277,
+      "en": "Focus on a single row. There are twelve points.",
+      "zh": "只看一行，这里有十二个点。"
+    },
+    {
+      "i": 16,
+      "t": 65.6277,
+      "e": 69.7434,
+      "next": 70.6234,
+      "en": "An edge connects two adjacent points. Count the gaps.",
+      "zh": "一条边连接两个相邻点。数一数中间的间隔。"
+    },
+    {
+      "i": 17,
+      "t": 70.6234,
+      "e": 73.8487,
+      "next": 74.3087,
+      "en": "Twelve points give us eleven horizontal edges.",
+      "zh": "十二个点之间有十一条水平边。"
+    },
+    {
+      "i": 18,
+      "t": 74.3087,
+      "e": 78.3205,
+      "next": 79.1205,
+      "en": "Across eight rows, that's eighty-eight edges on M1.",
+      "zh": "一共八行，所以 M1 有八十八条边。"
+    },
+    {
+      "i": 19,
+      "t": 79.1205,
+      "e": 82.4893,
+      "next": 82.9193,
+      "en": "For M2, count the gaps in one column.",
+      "zh": "计算 M2 时，先看一列的间隔。"
+    },
+    {
+      "i": 20,
+      "t": 82.9193,
+      "e": 85.882,
+      "next": 86.482,
+      "en": "Eight points give us seven vertical edges.",
+      "zh": "八个点之间有七条垂直边。"
+    },
+    {
+      "i": 21,
+      "t": 86.482,
+      "e": 90.1678,
+      "next": 90.5978,
+      "en": "Twelve columns give us eighty-four edges on M2.",
+      "zh": "一共十二列，所以 M2 有八十四条边。"
+    },
+    {
+      "i": 22,
+      "t": 90.5978,
+      "e": 94.1608,
+      "next": 95.1108,
+      "en": "Together, that's a hundred and seventy-two track edges.",
+      "zh": "两层合计一百七十二条轨道边。"
+    },
+    {
+      "i": 23,
+      "t": 95.1108,
+      "e": 98.5548,
+      "next": 98.9848,
+      "en": "Walking back along an edge doesn't create a new one.",
+      "zh": "沿原路返回，不会多出一条边。"
+    },
+    {
+      "i": 24,
+      "t": 98.9848,
+      "e": 103.1999,
+      "next": 104.1199,
+      "en": "Store the endpoints in a consistent order to avoid counting twice.",
+      "zh": "按固定顺序存储端点，避免重复计数。"
+    },
+    {
+      "i": 25,
+      "t": 104.1199,
+      "e": 108.3172,
+      "next": 108.7472,
+      "en": "Now select the point at four, two. It has four neighbors.",
+      "zh": "现在选择 (4, 2)，它有四个邻点。"
+    },
+    {
+      "i": 26,
+      "t": 108.7472,
+      "e": 111.7045,
+      "next": 112.1345,
+      "en": "Place a two-by-two blockage just to its right.",
+      "zh": "紧贴它的右侧，放入一个二乘二的禁布区。"
+    },
+    {
+      "i": 27,
+      "t": 112.1345,
+      "e": 116.717,
+      "next": 118.817,
+      "en": "The point at five, two is blocked. How many neighbors remain?",
+      "zh": "格点 (5, 2) 被挡住了。还剩几个可达邻点？"
+    },
+    {
+      "i": 28,
+      "t": 118.817,
+      "e": 122.1108,
+      "next": 123.0508,
+      "en": "Three. You can go left, up, or down.",
+      "zh": "三个。可以向左、向上或向下走。"
+    },
+    {
+      "i": 29,
+      "t": 123.0508,
+      "e": 126.5791,
+      "next": 127.0091,
+      "en": "Even an open track has a limit. That's its capacity.",
+      "zh": "可用轨道也有使用上限，这就是容量。"
+    },
+    {
+      "i": 30,
+      "t": 127.0091,
+      "e": 129.6219,
+      "next": 130.0519,
+      "en": "Suppose two nets share this blue edge.",
+      "zh": "假设两条网络共用这条蓝色的边。"
+    },
+    {
+      "i": 31,
+      "t": 130.0519,
+      "e": 135.2563,
+      "next": 135.6863,
+      "en": "In the code example, capacity is one. One use is over the limit.",
+      "zh": "代码样例的容量为一，使用量超出了一次。"
+    },
+    {
+      "i": 32,
+      "t": 135.6863,
+      "e": 139.6825,
+      "next": 140.7825,
+      "en": "The browser lab allows two, so the overflow drops to zero.",
+      "zh": "浏览器实验的容量是二，溢出量降为零。"
+    },
+    {
+      "i": 33,
+      "t": 140.7825,
+      "e": 145.2144,
+      "next": 145.9344,
+      "en": "Try it in the browser. Select A and check its neighbors.",
+      "zh": "打开浏览器实验，选中 A，查看它的邻点数。"
+    },
+    {
+      "i": 34,
+      "t": 145.9344,
+      "e": 149.1305,
+      "next": 150.2505,
+      "en": "Run the router, then inspect the total overflow.",
+      "zh": "运行布线器，查看总溢出量。"
+    },
+    {
+      "i": 35,
+      "t": 150.2505,
+      "e": 153.8414,
+      "next": 154.2714,
+      "en": "If you're coding, add an edge to the right and one above.",
+      "zh": "如果自己编程，就向右和向上各添加一条边。"
+    },
+    {
+      "i": 36,
+      "t": 154.2714,
+      "e": 157.205,
+      "next": 158.155,
+      "en": "Skip any edge that would cross the grid boundary.",
+      "zh": "跳过所有越过网格边界的边。"
+    },
+    {
+      "i": 37,
+      "t": 158.155,
+      "e": 162.1957,
+      "next": 164.5957,
+      "en": "Here's a quick check. How many edges span six points in a row?",
+      "zh": "考考你，一行六个点之间有多少条边？"
+    },
+    {
+      "i": 38,
+      "t": 164.5957,
+      "e": 168.1826,
+      "next": 168.9326,
+      "en": "Five. Count the gaps, and you'll get the right answer.",
+      "zh": "五条。数清点之间的间隔，就能得到答案。"
+    },
+    {
+      "i": 39,
+      "t": 168.9326,
+      "e": 172.5302,
+      "next": 175.0802,
+      "en": "Next, we'll connect real pin locations to this grid.",
+      "zh": "下一课，我们把引脚位置映射到这张网格上。"
+    }
+  ],
+  "ff": "ffmpeg"
+}

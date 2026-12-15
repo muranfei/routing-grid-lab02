@@ -1,0 +1,200 @@
+﻿1
+00:00:01,170 --> 00:00:05,630
+This tiny bend in a wire hides a change of layers.
+这条线拐了个弯，背后却藏着一次换层。
+
+2
+00:00:05,670 --> 00:00:08,515
+Watch what happens when we tilt the grid.
+把网格倾斜过来，看看会发生什么。
+
+3
+00:00:08,635 --> 00:00:12,406
+The blue wire and the green wire sit on different layers.
+蓝线和绿线位于不同的金属层。
+
+4
+00:00:12,446 --> 00:00:15,975
+A tiny connection called a via joins them.
+连接它们的小结构叫作过孔。
+
+5
+00:00:16,165 --> 00:00:20,031
+In lab two, we'll build the graph behind this route.
+在第二个实验中，我们来构建这条路径背后的布线图。
+
+6
+00:00:20,071 --> 00:00:23,906
+Start with twelve columns and eight rows of grid points.
+先画出十二列、八行格点。
+
+7
+00:00:23,946 --> 00:00:27,851
+Each point has an x coordinate and a y coordinate.
+每个格点都有横坐标 x 和纵坐标 y。
+
+8
+00:00:27,891 --> 00:00:32,096
+Start at one, one. Move three steps to the right.
+从 (1, 1) 出发，向右走三步。
+
+9
+00:00:32,136 --> 00:00:35,721
+In our model, horizontal tracks belong to M1.
+在这个模型里，水平轨道属于 M1 层。
+
+10
+00:00:35,761 --> 00:00:40,068
+Now stop at four, one. How do we turn upward?
+停在 (4, 1)。怎样才能转向上方？
+
+11
+00:00:40,388 --> 00:00:44,680
+Keep both coordinates fixed, and follow the via up to M2.
+保持平面坐标不变，沿过孔升到 M2 层。
+
+12
+00:00:44,720 --> 00:00:48,594
+On M2, follow the vertical track for four steps.
+在 M2 层，沿垂直轨道走四步。
+
+13
+00:00:48,634 --> 00:00:53,160
+We arrive at four, five. Let's look from above again.
+到达 (4, 5)。我们再从上方看。
+
+14
+00:00:53,200 --> 00:00:56,488
+That's seven track edges and one via.
+这条路径经过七条轨道边和一个过孔。
+
+15
+00:00:56,708 --> 00:01:01,336
+Now count the edges in the entire grid, before adding obstacles.
+现在先不加障碍，算一算整张网格的边数。
+
+16
+00:01:01,376 --> 00:01:05,508
+Focus on a single row. There are twelve points.
+只看一行，这里有十二个点。
+
+17
+00:01:05,548 --> 00:01:10,343
+An edge connects two adjacent points. Count the gaps.
+一条边连接两个相邻点。数一数中间的间隔。
+
+18
+00:01:10,543 --> 00:01:14,189
+Twelve points give us eleven horizontal edges.
+十二个点之间有十一条水平边。
+
+19
+00:01:14,229 --> 00:01:18,920
+Across eight rows, that's eighty-eight edges on M1.
+一共八行，所以 M1 有八十八条边。
+
+20
+00:01:19,040 --> 00:01:22,799
+For M2, count the gaps in one column.
+计算 M2 时，先看一列的间隔。
+
+21
+00:01:22,839 --> 00:01:26,362
+Eight points give us seven vertical edges.
+八个点之间有七条垂直边。
+
+22
+00:01:26,402 --> 00:01:30,478
+Twelve columns give us eighty-four edges on M2.
+一共十二列，所以 M2 有八十四条边。
+
+23
+00:01:30,518 --> 00:01:34,761
+Together, that's a hundred and seventy-two track edges.
+两层合计一百七十二条轨道边。
+
+24
+00:01:35,031 --> 00:01:38,865
+Walking back along an edge doesn't create a new one.
+沿原路返回，不会多出一条边。
+
+25
+00:01:38,905 --> 00:01:43,800
+Store the endpoints in a consistent order to avoid counting twice.
+按固定顺序存储端点，避免重复计数。
+
+26
+00:01:44,040 --> 00:01:48,627
+Now select the point at four, two. It has four neighbors.
+现在选择 (4, 2)，它有四个邻点。
+
+27
+00:01:48,667 --> 00:01:52,015
+Place a two-by-two blockage just to its right.
+紧贴它的右侧，放入一个二乘二的禁布区。
+
+28
+00:01:52,055 --> 00:01:57,317
+The point at five, two is blocked. How many neighbors remain?
+格点 (5, 2) 被挡住了。还剩几个可达邻点？
+
+29
+00:01:58,737 --> 00:02:02,711
+Three. You can go left, up, or down.
+三个。可以向左、向上或向下走。
+
+30
+00:02:02,971 --> 00:02:06,889
+Even an open track has a limit. That's its capacity.
+可用轨道也有使用上限，这就是容量。
+
+31
+00:02:06,929 --> 00:02:09,932
+Suppose two nets share this blue edge.
+假设两条网络共用这条蓝色的边。
+
+32
+00:02:09,972 --> 00:02:15,566
+In the code example, capacity is one. One use is over the limit.
+代码样例的容量为一，使用量超出了一次。
+
+33
+00:02:15,606 --> 00:02:20,283
+The browser lab allows two, so the overflow drops to zero.
+浏览器实验的容量是二，溢出量降为零。
+
+34
+00:02:20,703 --> 00:02:25,814
+Try it in the browser. Select A and check its neighbors.
+打开浏览器实验，选中 A，查看它的邻点数。
+
+35
+00:02:25,854 --> 00:02:29,730
+Run the router, then inspect the total overflow.
+运行布线器，查看总溢出量。
+
+36
+00:02:30,170 --> 00:02:34,151
+If you're coding, add an edge to the right and one above.
+如果自己编程，就向右和向上各添加一条边。
+
+37
+00:02:34,191 --> 00:02:37,805
+Skip any edge that would cross the grid boundary.
+跳过所有越过网格边界的边。
+
+38
+00:02:38,075 --> 00:02:42,796
+Here's a quick check. How many edges span six points in a row?
+考考你，一行六个点之间有多少条边？
+
+39
+00:02:44,516 --> 00:02:48,783
+Five. Count the gaps, and you'll get the right answer.
+五条。数清点之间的间隔，就能得到答案。
+
+40
+00:02:48,853 --> 00:02:53,130
+Next, we'll connect real pin locations to this grid.
+下一课，我们把引脚位置映射到这张网格上。
+
