@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081f2a"><title>Routing Grid Graph · EDA Lab 02</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg"><script src="prefer.js"></script><link rel="stylesheet" href="flow.css"></head>
+<body>
+<header><div class="bar wrap"><a href="#learn" class="brand"><img src="logo.svg" width="36" height="36" alt="">EDA<span>Lab</span></a>
+<nav aria-label="Lab navigation"><a href="#learn">Lesson</a><a href="#space">Layers</a><a href="#nodes">Nodes</a><a href="#python">Python Lab</a><a href="#quiz">Quiz</a></nav>
+<button class="bare" id="stat" aria-label="Progress"><span class="ring"></span><span id="progress">Progress</span></button><button class="resources" data-dialog="library"><i data-i="book"></i>Resources</button><button id="lang" aria-label="切换为中文"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>中文</button></div></header>
+<main class="wrap">
+<section id="learn" class="view">
+<div class="hero"><div class="heroCopy"><div class="kicker"><span></span>LAB 02  /  DETAILED ROUTING</div>
+<h1>Routing Grid<br>Graph</h1>
+<p>Why does a bend in a wire need a via?<br>Trace a path across a 12 × 8 grid to explore tracks, layers and blockages.</p>
+<div class="row"><button class="gold" data-video="0"><i data-i="play"></i><span id="playLabel">Play lesson</span><small>02:55</small></button><a class="button glass" href="#space"><i data-i="cube"></i>Explore layers</a></div></div>
+<div class="heroArt"><canvas id="cover" aria-label="Rotatable grid with a gold via connecting blue M1 and green M2"></canvas><div class="dragmark"><i data-i="rotate"></i>Drag to rotate</div></div></div>
+<div class="sectiontitle"><div><div class="eyebrow">CONCEPTS</div><h2>Key concepts</h2></div><button class="bare" id="notes"><i data-i="text"></i>Bilingual transcript</button></div>
+<div class="readpanel"><aside id="topics"></aside><div class="concept"><div id="lesson"></div><div id="lessonPic"></div></div></div>
+<div class="sectiontitle"><div><div class="eyebrow">PRACTICE</div><h2>Practice</h2></div></div><div id="paths"></div>
+</section>
+<section id="space" hidden class="view">
+<div class="heading"><div><div class="eyebrow">LAYER EXPLORER</div><h1>Layer Explorer</h1><p>Rotate the grid and follow the gold via between the layers.</p></div><button data-video="35.84"><i data-i="play"></i>Watch clip</button></div>
+<div class="studio"><div class="panel dark"><div class="row topTools"><button id="flat">Top</button><button id="iso">Exploded</button><button id="side">Side</button><button id="homeCam" class="push"><i data-i="reset"></i>Reset</button></div>
+<canvas id="layers" tabindex="0" aria-label="Two-layer grid. Adjust the view with the arrow keys or sliders"></canvas>
+<div class="row movie"><button id="tracePlay"><i data-i="play"></i>Trace path</button><input id="step" type="range" min="0" max="8" value="8" step=".01" aria-label="Path progress"><span class="mono" id="pos"></span></div></div>
+<aside class="panel editor"><h3>Layers & view</h3><div class="row switches"><button class="blue" id="show1" aria-pressed="true">M1 horizontal</button><button class="green" id="show2" aria-pressed="true">M2 vertical</button></div><div id="ranges"></div>
+<div class="feedback" id="stepInfo"></div><div class="row"><button class="main fill" id="spaceTask">Check task</button></div><p class="dim" id="obsHint" role="status">Isolate M2, then show both layers and play the full path.</p></aside></div>
+<div class="strip"><b>Path steps</b><div id="steps"></div></div></section>
+<section id="nodes" hidden class="view">
+<div class="heading"><div><div class="eyebrow">NODE WORKSHOP</div><h1>Node Workshop</h1><p>Drag a node or change a blockage, then route again.</p></div><button data-video="140.78"><i data-i="play"></i>Watch demo</button></div>
+<div class="studio" id="nodeScene"><div class="panel dark">
+<div class="row topTools" id="modes"><button data-mode="move"><i data-i="move"></i>Move</button><button data-mode="add"><i data-i="plus"></i>Add node</button><button data-mode="block"><i data-i="box"></i>Blockage</button><button id="undo" class="push">Undo</button><button id="resetNodes">Reset</button></div>
+<canvas id="board" tabindex="0" aria-label="12 by 8 grid. Select a node and use the arrow keys to move it"></canvas>
+<div class="row legend"><span class="cyan">━ M1 horizontal</span><span class="lime">┃ M2 vertical</span><span class="yellow">◎ Via</span><span class="coral">▨ Blocked</span><span id="hoverpos" class="push mono"></span></div></div>
+<aside class="panel editor inspector"><div class="between"><h3>Edit node</h3><button id="remove" class="bare">Delete node</button></div>
+<div id="pins" class="row"></div><div class="row coords"><label>X <input type="number" id="xx" min="0" max="11"></label><label>Y <input type="number" id="yy" min="0" max="7"></label><button id="apply">Apply</button></div>
+<div id="neighbours"></div><div class="between" id="capRow"><label for="capacity">Capacity</label><select id="capacity"><option value="1">1 · Code</option><option value="2">2 · Browser</option><option value="3">3 · Custom</option></select></div>
+<button id="route" class="main fill"><i data-i="path"></i>Run A*</button><div id="metrics"></div>
+<div id="nodeMsg" role="status"></div></aside></div>
+<div class="panel below"><div class="between"><h3>Nets</h3><div class="row"><button id="export">Export JSON</button><button id="import">Import</button><input type="file" id="file" hidden accept=".json"></div></div><div class="row" id="netlist"></div><div class="row"><select id="from" aria-label="Start"></select><span>to</span><select id="to" aria-label="End"></select><button id="addNet">Add net</button></div>
+<div class="tip" id="netInfo"></div><details><summary>Try an experiment and see how A* works</summary><p>Select A and verify its four neighbors. Run A*, change capacity to 1, then route again. Compare total overflow. Block (2, 1) and check the neighbors of A.</p><p>Nets are routed in the order shown. A* tracks position and layer. A horizontal step on M1 or a vertical step on M2 costs 1. Changing layers adds 0.4, and each extra unit of overflow costs 4. The heuristic is Manhattan distance. Pins can access either layer. Blockages affect both layers. Other pins are traversable. Shared tracks count once per net even when they overlap on screen.</p><p>Usable edges exclude those touching blocked points. Total overflow sums excess uses on individual edges. Unrouted nets are listed separately. This teaching model does not check manufacturing rules.</p></details></div></section>
+<section id="python" class="view" hidden>
+<div class="heading"><div><div class="eyebrow">PYTHON LAB</div><h1>Python Lab</h1><p>Write functions and test boundary cases right in your browser.</p></div><button data-video="150.25"><i data-i="play"></i>Pseudocode</button></div>
+<div id="programTabs" class="row"></div><div class="studio python">
+<div class="panel dark codepanel"><div class="row topTools"><b class="mono" id="filename"></b><button class="push" id="savePy">Save .py</button><button id="restorePy">Reset code</button></div>
+<div class="codebox"><pre id="lineno"></pre><textarea id="source" aria-label="Python source code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+<div class="row movie"><span>Python 3 subset · Skulpt</span><button id="execute" class="main push">Run tests</button></div></div>
+<aside class="panel editor"><div id="problem"></div><div class="row"><button id="hintPy">Hint</button><button id="answerPy">Solution</button></div><div id="helpPy" hidden></div><h3>Results</h3><div id="testResult" role="status">Run your code or press Ctrl / ⌘ + Enter.</div></aside></div>
+<div class="tip">Drafts are saved in this browser. Runs stop after 3 seconds. Use Python basics, lists, loops and functions without installing packages. The sandbox can read your current workshop layout from <code>grid</code>.</div></section>
+<section id="quiz" class="view" hidden><div class="heading"><div><div class="eyebrow">SELF CHECK</div><h1>Quiz</h1><p>Pick one answer per question. Check the explanation and retry missed questions.</p></div><button id="quizReset">Restart</button></div>
+<div class="studio"><div class="panel qmain" id="question"></div><aside class="panel editor"><h3>Your answers</h3><div id="qindex"></div><div id="qsummary"></div><button id="retry">Retry missed</button></aside></div></section>
+<footer><span>EDA Lab / Detailed routing · Lab 02</span><button data-dialog="about" class="bare">Credits & notes</button></footer>
+</main>
+<dialog id="player"><div class="between dh"><b>Routing Grid Graph / Lab 02</b><button data-close>Close</button></div><div class="screen"><video id="video" src="Lab02.mp4" controls playsinline preload="metadata"></video><aside><div class="row"><button id="chapBtn">Chapters</button><button id="transBtn">Transcript</button></div><div id="chapters"></div><div id="transcript" hidden></div></aside></div><div class="between dh"><div class="row"><label for="speed">Speed</label><select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div><a class="button main" id="follow" href="#space">Try the lab</a></div></dialog>
+<dialog id="pop"><div class="between dh"><h2 id="popTitle"></h2><button data-close>Close</button></div><div id="popBody"></div></dialog>
+<script src="data.js"></script><script src="app.js"></script><script src="lab.js"></script><script src="study.js"></script><script src="flow.js"></script><script src="switch.js"></script></body></html>

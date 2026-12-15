@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081f2a"><title>布线网格图 · EDA Lab 02</title><link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg"><script src="prefer.js"></script><link rel="stylesheet" href="flow.css"></head>
+<body>
+<header><div class="bar wrap"><a href="#learn" class="brand"><img src="logo.svg" width="36" height="36" alt="">EDA<span>Lab</span></a>
+<nav aria-label="课程导航"><a href="#learn">课程学习</a><a href="#space">空间实验</a><a href="#nodes">节点工坊</a><a href="#python">Python 实验</a><a href="#quiz">思考题</a></nav>
+<button class="bare" id="stat" aria-label="学习进度"><span class="ring"></span><span id="progress">学习进度</span></button><button class="resources" data-dialog="library"><i data-i="book"></i>资料库</button><button id="lang" aria-label="Switch to English"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>English</button></div></header>
+<main class="wrap">
+<section id="learn" class="view">
+<div class="hero"><div class="heroCopy"><div class="kicker"><span></span>LAB 02　 /　 DETAILED ROUTING</div>
+<h1>布线网格图</h1><div class="subtitle">Routing Grid Graph</div>
+<p>一根线拐个弯，为什么需要换层？<br>跟随一条路径，探索 12 × 8 网格中的轨道、过孔与障碍。</p>
+<div class="row"><button class="gold" data-video="0"><i data-i="play"></i><span id="playLabel">播放课程</span><small>02:55</small></button><a class="button glass" href="#space"><i data-i="cube"></i>进入空间实验</a></div></div>
+<div class="heroArt"><canvas id="cover" aria-label="可旋转的双层网格，蓝色 M1 和绿色 M2 之间用一个金色过孔相连"></canvas><div class="dragmark"><i data-i="rotate"></i>拖动旋转</div></div></div>
+<div class="sectiontitle"><div><div class="eyebrow">CONCEPTS</div><h2>概念图解</h2></div><button class="bare" id="notes"><i data-i="text"></i>查看双语讲稿</button></div>
+<div class="readpanel"><aside id="topics"></aside><div class="concept"><div id="lesson"></div><div id="lessonPic"></div></div></div>
+<div class="sectiontitle"><div><div class="eyebrow">PRACTICE</div><h2>动手练习</h2></div></div><div id="paths"></div>
+</section>
+<section id="space" hidden class="view">
+<div class="heading"><div><div class="eyebrow">LAYER EXPLORER</div><h1>空间实验</h1><p>拖动网格改变视角，沿金色过孔观察一次换层。</p></div><button data-video="35.84"><i data-i="play"></i>回看换层</button></div>
+<div class="studio"><div class="panel dark"><div class="row topTools"><button id="flat">俯视</button><button id="iso">分层</button><button id="side">侧视</button><button id="homeCam" class="push"><i data-i="reset"></i>复位</button></div>
+<canvas id="layers" tabindex="0" aria-label="双层网格。用方向键或右侧滑块调整视角"></canvas>
+<div class="row movie"><button id="tracePlay"><i data-i="play"></i>演示路径</button><input id="step" type="range" min="0" max="8" value="8" step=".01" aria-label="路径进度"><span class="mono" id="pos"></span></div></div>
+<aside class="panel editor"><h3>图层与视角</h3><div class="row switches"><button class="blue" id="show1" aria-pressed="true">M1 水平</button><button class="green" id="show2" aria-pressed="true">M2 垂直</button></div><div id="ranges"></div>
+<div class="feedback" id="stepInfo"></div><div class="row"><button class="main fill" id="spaceTask">检查观察任务</button></div><p class="dim" id="obsHint" role="status">先单独查看 M2，再打开两层，走完一次换层。</p></aside></div>
+<div class="strip"><b>路径记录</b><div id="steps"></div></div></section>
+<section id="nodes" hidden class="view">
+<div class="heading"><div><div class="eyebrow">NODE WORKSHOP</div><h1>节点工坊</h1><p>拖动节点或选择格点，改变局部条件后重新布线。</p></div><button data-video="140.78"><i data-i="play"></i>观看操作</button></div>
+<div class="studio" id="nodeScene"><div class="panel dark">
+<div class="row topTools" id="modes"><button data-mode="move"><i data-i="move"></i>移动</button><button data-mode="add"><i data-i="plus"></i>加节点</button><button data-mode="block"><i data-i="box"></i>改障碍</button><button id="undo" class="push">撤销</button><button id="resetNodes">重置</button></div>
+<canvas id="board" tabindex="0" aria-label="12 列 8 行网格，单击选点，用方向键移动选中的节点"></canvas>
+<div class="row legend"><span class="cyan">━ M1 水平</span><span class="lime">┃ M2 垂直</span><span class="yellow">◎ 过孔</span><span class="coral">▨ 禁布区</span><span id="hoverpos" class="push mono"></span></div></div>
+<aside class="panel editor inspector"><div class="between"><h3>节点编辑</h3><button id="remove" class="bare">删除节点</button></div>
+<div id="pins" class="row"></div><div class="row coords"><label>X <input type="number" id="xx" min="0" max="11"></label><label>Y <input type="number" id="yy" min="0" max="7"></label><button id="apply">应用</button></div>
+<div id="neighbours"></div><div class="between" id="capRow"><label for="capacity">轨道容量</label><select id="capacity"><option value="1">1 · 代码样例</option><option value="2">2 · 浏览器实验</option><option value="3">3 · 自定义</option></select></div>
+<button id="route" class="main fill"><i data-i="path"></i>运行 A* 布线</button><div id="metrics"></div>
+<div id="nodeMsg" role="status"></div></aside></div>
+<div class="panel below"><div class="between"><h3>网络连接</h3><div class="row"><button id="export">导出 JSON</button><button id="import">导入</button><input type="file" id="file" hidden accept=".json"></div></div><div class="row" id="netlist"></div><div class="row"><select id="from" aria-label="起点"></select><span>连接到</span><select id="to" aria-label="终点"></select><button id="addNet">添加网络</button></div>
+<div class="tip" id="netInfo"></div><details><summary>实验任务与算法说明</summary><p>先选 A，核对四个可达邻点。运行一次 A*，再将容量设为 1，比较两次的总溢出。试试把 (2, 1) 标为障碍，看看 A 的邻点数有何变化。</p><p>按上面的顺序逐网布线。状态包含坐标和金属层，M1 水平、M2 垂直。移动一段代价为 1，换层加 0.4，每次新增溢出加 4。启发函数为曼哈顿距离。起点和终点都可接入任一层。障碍同时挡住两层，端点不充当障碍。每个网络独立计数，重合线段会合并显示。</p><p>可用边已去掉触碰禁布点的边。总溢出是每条边超出容量的使用次数之和。未连通的网络单独列出。本模型用于教学，不检查真实工艺间距。</p></details></div></section>
+<section id="python" class="view" hidden>
+<div class="heading"><div><div class="eyebrow">PYTHON LAB</div><h1>Python 实验</h1><p>直接在浏览器里写函数，用边界样例检查思路。代码在本机运行。</p></div><button data-video="150.25"><i data-i="play"></i>回看伪代码</button></div>
+<div id="programTabs" class="row"></div><div class="studio python">
+<div class="panel dark codepanel"><div class="row topTools"><b class="mono" id="filename"></b><button class="push" id="savePy">下载 .py</button><button id="restorePy">恢复初始代码</button></div>
+<div class="codebox"><pre id="lineno"></pre><textarea id="source" aria-label="Python 源代码" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+<div class="row movie"><span>Python 3 子集 · Skulpt</span><button id="execute" class="main push">运行并测试</button></div></div>
+<aside class="panel editor"><div id="problem"></div><div class="row"><button id="hintPy">提示</button><button id="answerPy">参考解法</button></div><div id="helpPy" hidden></div><h3>运行结果</h3><div id="testResult" role="status">点击运行或按 Ctrl / ⌘ + Enter。</div></aside></div>
+<div class="tip">代码自动保存在本浏览器。单次运行限时 3 秒，支持基础语法、列表、循环和函数，不支持安装第三方库。自由练习可读取当前工坊数据 <code>grid</code>。</div></section>
+<section id="quiz" class="view" hidden><div class="heading"><div><div class="eyebrow">SELF CHECK</div><h1>思考题</h1><p>每题选一个答案，提交后查看解析。答错的题目可以单独重练。</p></div><button id="quizReset">重新开始</button></div>
+<div class="studio"><div class="panel qmain" id="question"></div><aside class="panel editor"><h3>答题记录</h3><div id="qindex"></div><div id="qsummary"></div><button id="retry">重练错题</button></aside></div></section>
+<footer><span>EDA Lab　/　详细布线　·　Lab 02</span><button data-dialog="about" class="bare">课程来源与说明</button></footer>
+</main>
+<dialog id="player"><div class="between dh"><b>布线网格图　/　Lab 02</b><button data-close>关闭</button></div><div class="screen"><video id="video" src="Lab02.mp4" controls playsinline preload="metadata"></video><aside><div class="row"><button id="chapBtn">章节</button><button id="transBtn">双语讲稿</button></div><div id="chapters"></div><div id="transcript" hidden></div></aside></div><div class="between dh"><div class="row"><label for="speed">倍速</label><select id="speed"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></div><a class="button main" id="follow" href="#space">跟着做实验</a></div></dialog>
+<dialog id="pop"><div class="between dh"><h2 id="popTitle"></h2><button data-close>关闭</button></div><div id="popBody"></div></dialog>
+<script src="data.js"></script><script src="app-zh.js"></script><script src="lab-zh.js"></script><script src="study-zh.js"></script><script src="flow.js"></script><script src="switch.js"></script></body></html>
