@@ -1,8 +1,12 @@
 # Lab 02 · Routing Grid Graph
 
+## [Start learning online](https://muranfei.github.io/routing-grid-lab02/?en) · [中文版在线学习](https://muranfei.github.io/routing-grid-lab02/zh.html)
+
+[Layers & current](https://muranfei.github.io/routing-grid-lab02/#space) · [Node Workshop](https://muranfei.github.io/routing-grid-lab02/#nodes) · [Python Lab](https://muranfei.github.io/routing-grid-lab02/#python) · [Quiz](https://muranfei.github.io/routing-grid-lab02/#quiz)
+
 Explore a two-layer routing grid through an English video lesson, interactive experiments, Python exercises and a quiz. Switch to 中文 in the top navigation.
 
-## Start the lab
+## Study offline
 
 Download the repository with **Code → Download ZIP**, extract it and open `docs/index.html` in a modern browser. The lesson and Python exercises work offline. Progress and layouts are stored in your browser.
 
@@ -19,7 +23,7 @@ Download the repository with **Code → Download ZIP**, extract it and open `doc
 
 ## 中文使用说明
 
-下载并解压仓库，打开 `docs/zh.html` 即可学习。空间实验支持独立放置节点和过孔、观察跨层电流、反转电源与比较并联支路。网站在 `docs` 目录，视频动画源码、音轨、时间轴和重建说明在 `production` 目录。
+点击上方的「中文版在线学习」即可进入课程。离线使用时，下载并解压仓库，打开 `docs/zh.html` 即可学习。空间实验支持独立放置节点和过孔、观察跨层电流、反转电源与比较并联支路。网站在 `docs` 目录，视频动画源码、音轨、时间轴和重建说明在 `production` 目录。
 
 ## Attribution
 
